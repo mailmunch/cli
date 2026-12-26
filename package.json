@@ -1,5 +1,5 @@
 {
-  "name": "mailmunch",
+  "name": "@mailmunch/cli",
   "version": "0.1.0",
   "description": "Mailmunch from the command line, for people and AI agents: contacts, lists, forms, landing pages, emails and reports.",
   "type": "module",
@@ -25,6 +25,9 @@
   },
   "bugs": "https://github.com/mailmunch/cli/issues",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "Mailmunch, Inc.",
   "keywords": [
     "mailmunch",

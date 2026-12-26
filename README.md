@@ -1,15 +1,17 @@
-# mailmunch
+# @mailmunch/cli
 
 Mailmunch on the command line, for people and for AI agents such as Claude Code and Codex: contacts, lists, tags, popups and forms, landing pages, emails and reports.
 
 ```bash
-npm install -g mailmunch        # needs Node 20 or newer
+npm install -g @mailmunch/cli   # needs Node 20 or newer
 mailmunch login                 # a person approves it in the browser
 mailmunch lists list
 mailmunch contacts add sam@example.com --list 12
 mailmunch forms create --type popup --headline "Get 10% off"
 mailmunch emails draft --subject "Hi" --heading "Hello" --paragraph "Some news." --list 12
 ```
+
+To try it without installing: `npx @mailmunch/cli --help`.
 
 `mailmunch --help` teaches the rest. Every group and command has its own `--help`; `mailmunch --help --json` gives the whole list as data.
 

@@ -1,0 +1,15 @@
+{
+  "name": "mailmunch",
+  "version": "0.1.0",
+  "description": "Installs and runs @mailmunch/cli, Mailmunch from the command line.",
+  "type": "module",
+  "bin": { "mailmunch": "index.js" },
+  "files": ["index.js"],
+  "engines": { "node": ">=20" },
+  "homepage": "https://www.mailmunch.com/ai",
+  "repository": { "type": "git", "url": "git+https://github.com/mailmunch/cli.git", "directory": "alias" },
+  "bugs": "https://github.com/mailmunch/cli/issues",
+  "license": "MIT",
+  "author": "Mailmunch, Inc.",
+  "dependencies": { "@mailmunch/cli": "*" }
+}

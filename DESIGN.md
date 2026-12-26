@@ -21,3 +21,4 @@
 | `forms settings` and `pages settings` act at once, even on something live | The server treats them so; the help says it |
 | A plan is claimed by creating a file, not by deleting one | On macOS two processes deleting one file at the same moment can both succeed, so two confirms could both have run |
 | One signup link: the sign-up page, which goes on to the Approve page | Two links lost people who were already signed in. No website is needed to approve |
+| Published as `@mailmunch/cli`; `mailmunch` only points to it | The `mailmunch` organization holds its packages in one place, and nobody else can take the name people guess first |
