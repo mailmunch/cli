@@ -1,0 +1,42 @@
+{
+  "name": "mailmunch",
+  "version": "0.1.0",
+  "description": "Mailmunch from the command line, for people and AI agents: contacts, lists, forms, landing pages, emails and reports.",
+  "type": "module",
+  "bin": {
+    "mailmunch": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc && chmod +x dist/index.js",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://www.mailmunch.com/ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mailmunch/cli.git"
+  },
+  "bugs": "https://github.com/mailmunch/cli/issues",
+  "license": "MIT",
+  "author": "Mailmunch, Inc.",
+  "keywords": [
+    "mailmunch",
+    "email marketing",
+    "newsletter",
+    "popup",
+    "landing page",
+    "cli",
+    "ai agents"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
