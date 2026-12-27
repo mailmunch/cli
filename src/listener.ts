@@ -41,8 +41,8 @@ async function main() {
   // Setting up a new account takes longer than approving an app.
   const minutes = kind === 'signup' ? 45 : 15;
   // The sign-up page goes on to Approve by itself: once the account is made, or at once for someone
-  // already signed in.
-  const signupUrl = `${e.dashboard}/users/sign_up?return_to=${encodeURIComponent(approve.pathname + approve.search)}`;
+  // already signed in. `r` tells Mailmunch the account came from this tool.
+  const signupUrl = `${e.dashboard}/users/sign_up?r=mailmunch-cli&return_to=${encodeURIComponent(approve.pathname + approve.search)}`;
   const pending: PendingLogin = {
     id, kind, status: 'waiting', port, cancelKey, approveUrl: approve.toString(),
     ...(kind === 'signup' ? { signupUrl } : {}),

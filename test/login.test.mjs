@@ -72,6 +72,7 @@ test('signup: one link, the sign-up page that goes on to Approve; no password an
   assert.equal(r.code, 6);
   const link = new URL(r.json.data.signupLink);
   assert.equal(link.origin + link.pathname, `${s.url}/users/sign_up`);
+  assert.equal(link.searchParams.get('r'), 'mailmunch-cli'); // where the new account came from
   const approve = link.searchParams.get('return_to');
   assert.match(approve, /^\/oauth\/authorize\?/);
   await fetch(s.approve(s.url + approve));

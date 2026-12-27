@@ -1,6 +1,6 @@
 {
   "name": "@mailmunch/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Mailmunch from the command line, for people and AI agents: contacts, lists, forms, landing pages, emails and reports.",
   "type": "module",
   "bin": {

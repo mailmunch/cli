@@ -53,6 +53,10 @@ The login is in the system keychain (macOS, or Linux with `secret-tool`). Withou
 | `MAILMUNCH_ACCESS_TOKEN` | Use this token instead of a login (lasts an hour) |
 | `MAILMUNCH_URL` | Another Mailmunch server |
 
+## What Mailmunch records
+
+The tool sends no usage tracking of its own. Mailmunch's server keeps a record of the actions made through any connected app: your account, the app's name, which action, when, which site, how long it took and whether it worked. That record never holds contact details or email content. Accounts made with `mailmunch signup` are marked as coming from this tool.
+
 ## Contributing
 Issues and pull requests are welcome: https://github.com/mailmunch/cli. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Found a security problem? See [SECURITY.md](SECURITY.md).
 
