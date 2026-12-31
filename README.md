@@ -24,6 +24,18 @@ To try it without installing: `npx @mailmunch/cli --help`.
 ## Nothing goes out by accident
 New forms, pages and emails start as drafts or switched off. Commands that send, publish, switch on or off, or delete print a plan and stop (exit code 5). `mailmunch confirm <plan-id>` carries it out: once, within 10 minutes, exactly as shown.
 
+## When a popup shows
+Three triggers work on their own, and the first to happen shows the popup: after the page loads, on scroll, and when the visitor is about to leave. Triggers you leave out stay as they are.
+
+```bash
+mailmunch forms settings 45 --page-load off --page-scroll off --exit-intent on   # only when about to leave
+mailmunch forms settings 45 --scroll 50        # also after scrolling half the page
+mailmunch forms settings 45 --page-load on --delay 10
+mailmunch forms get 45                         # says when it will show
+```
+
+Switching off a popup's last trigger is refused, so it can't vanish by accident. To have it open only when a visitor clicks a link to it, switch all three off together.
+
 ## For agents and scripts
 - `--json` on any command prints one JSON document: `status` (`done`, `needs_confirmation`, `waiting` or `error`), `message`, `data`, `next`.
 - It never asks a question, so it never hangs. `mailmunch login` without a keyboard returns at once with a link; `mailmunch login --wait` waits.
