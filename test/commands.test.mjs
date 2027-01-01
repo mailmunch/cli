@@ -63,11 +63,35 @@ test('options become the right inputs', async (t) => {
   assert.deepEqual(await input('contacts', 'list', '--status', 'active', '--list', '4'), { siteId: 1, conditions: { status: 'ACTIVE', inListIds: [4] } });
   assert.deepEqual(await input('forms', 'edit', '9', '--button-text', 'form.b=Go', '--button-link', 'form.b=https://x.co/?a=1'), { formId: 9, buttons: { 'form.b': { text: 'Go', url: 'https://x.co/?a=1' } } });
   assert.deepEqual(await input('forms', 'settings', '9', '--mobile', 'off', '--delay', '0'), { formId: 9, showOnMobile: false, delaySeconds: 0 });
+  assert.deepEqual(await input('forms', 'settings', '9', '--page-load', 'off', '--page-scroll', 'off', '--exit-intent', 'on'), { formId: 9, showOnPageLoad: false, showOnScroll: false, exitIntent: true });
+  // Only what was typed is sent: turning scroll on for a percent, and refusing, are the server's rules.
+  assert.deepEqual(await input('forms', 'settings', '9', '--scroll', '40'), { formId: 9, scrollPercent: 40 });
+  assert.deepEqual(await input('forms', 'settings', '9', '--exit-intent', 'off'), { formId: 9, exitIntent: false });
   assert.deepEqual((await input('pages', 'create', '--headline', 'Hi', '--feature', 'Fast: Very')).features, [{ heading: 'Fast', text: 'Very' }]);
   assert.deepEqual(await input('--site', '6', 'emails', 'draft', '--subject', 'S', '--heading', 'H', '--paragraph', 'One', '--paragraph', 'Two'), { siteId: 6, subject: 'S', heading: 'H', paragraphs: ['One', 'Two'] });
   assert.deepEqual(await input('lists', 'add', '3', '10', '11'), { action: 'add', listId: 3, contactIds: [10, 11] });
   assert.equal((await input('emails', 'send', '5')).when, 'now');
   assert.deepEqual(await input('emails', 'send', '5', '--at', '2027-01-01 09:00', '--timezone', 'UTC'), { siteId: 1, emailId: 5, when: 'later', sendAt: '2027-01-01 09:00', timezone: 'UTC' });
+});
+
+test('form settings: the answer says when it shows, and refusals use this tool\'s own words', async (t) => {
+  let answer;
+  const s = await fake(t, { tools: { update_form_settings: () => answer } });
+  await s.login();
+  answer = { text: 'Saved form #9. It is still off. Once switched on, it shows when the visitor is about to leave. The 5 second delay is saved but has no effect while showing on page load is off; showOnPageLoad turns that on.', data: { formId: 9, changed: ['delaySeconds'], display: { shows: 'when the visitor is about to leave', showOnPageLoad: false, delaySeconds: null, exitIntent: true } } };
+  let r = await s.cli('forms', 'settings', '9', '--delay', '5');
+  assert.equal(r.code, 0, r.err);
+  assert.match(r.out, /has no effect while showing on page load is off; --page-load turns that on/);
+  assert.match(r.out, /shows: when the visitor is about to leave\n\s+show on page load: no\n\s+delay seconds: none/);
+  for (const [args, text, says] of [
+    [['--scroll', '40', '--page-scroll', 'off'], 'Nothing was saved: scrollPercent says when to show the form on scroll, but showOnScroll is off. Send one or the other.', /--scroll says when .* but --page-scroll is off/],
+    [['--exit-intent', 'off'], 'Nothing was saved: this would switch off the last thing that makes the form appear, so visitors would stop seeing it. Keep one on (showOnPageLoad, showOnScroll or exitIntent).', /Keep one on \(--page-load, --page-scroll or --exit-intent\)/],
+  ]) {
+    answer = { text, isError: true };
+    r = await s.cli('forms', 'settings', '9', ...args, '--json');
+    assert.equal(r.code, 1);
+    assert.match(r.json.error.message, says);
+  }
 });
 
 test('typing mistakes: exit 2, nothing sent, and the right spelling offered', async (t) => {
